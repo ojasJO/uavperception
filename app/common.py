@@ -73,10 +73,22 @@ def result_context(e: dict) -> str:
             f" · {e.get('provenance')}{' · TEST pass' if e.get('test_pass') else ''}")
 
 
+def open_frame(img_path):
+    """the frame as RGB, or a plain grey placeholder when it is not on this machine (most frames were removed from the laptop to
+    save space; labels, predictions and metrics are all kept, so boxes are still drawn over the placeholder)"""
+    from PIL import Image, ImageDraw
+    p = Path(img_path)
+    if p.exists():
+        return Image.open(p).convert("RGB")
+    im = Image.new("RGB", (1920, 1080) if p.parent.name.endswith("__RGB") else (640, 512), (48, 48, 48))
+    ImageDraw.Draw(im).text((8, im.height - 18), "frame not on this machine", fill=(170, 170, 170))
+    return im
+
+
 def draw_frame(img_path, gt_xywh=None, pred_xyxy=None, dets=None, label=None, scale=1.0, gt_absent=False):
     """GT green, prediction orange (thick), other detections thin cyan. Returns a PIL image."""
-    from PIL import Image, ImageDraw
-    im = Image.open(img_path).convert("RGB")
+    from PIL import ImageDraw
+    im = open_frame(img_path)
     if scale != 1.0:
         im = im.resize((int(im.width * scale), int(im.height * scale)))
     d = ImageDraw.Draw(im)

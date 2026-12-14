@@ -6,7 +6,7 @@ import time
 import numpy as np
 import pandas as pd
 import streamlit as st
-from common import REPO, get_registry  # noqa: F401  (REPO import keeps sys.path set up)
+from common import REPO, get_registry, open_frame  # noqa: F401  (REPO import keeps sys.path set up)
 from PIL import Image, ImageDraw, ImageFont
 
 from aerolab import analysis, data, recorded
@@ -65,7 +65,7 @@ def crop_window(seq, t, boxes, zoom, W, H):
 
 def render(seq, t, models, show_gt=True, zoom=1.0, label=None, width=None, show_dets=False):
     """models: [(name, colour, frame_record or None)] drawn on one image. Returns a PIL image (optionally cropped / zoomed)."""
-    im = Image.open(seq.frame_path(t)).convert("RGB")
+    im = open_frame(seq.frame_path(t))
     W, H = im.size
     boxes = [(r or {}).get("box_xyxy") for _, _, r in models]
     win = crop_window(seq, t, boxes, zoom, W, H)

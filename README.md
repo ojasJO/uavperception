@@ -11,6 +11,8 @@
 [![speed](https://img.shields.io/badge/RTX%205050-170%20FPS-2f9e44?style=for-the-badge)](#deployment)
 [![params](https://img.shields.io/badge/params-2.6M-1c7ed6?style=for-the-badge)](#how-it-works)
 
+[Explore the experimental Flight Deck interface · 6 screenshots](#the-flight-deck)
+
 <img src="docs/assets/temporal_motion_demo.gif" width="88%" alt="Thermal frame, three-frame temporal motion, and the micro-target track"/>
 
 <sub>left: the raw thermal frame · middle: what three stacked frames reveal — static clutter cancels, the drone pops · right: the tracked target at 6×</sub>
