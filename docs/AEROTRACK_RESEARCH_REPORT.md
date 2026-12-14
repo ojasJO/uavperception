@@ -29,7 +29,7 @@ Hardness is reported per dataset, per size bin and per CST scene category / fram
 
 ## 4. Architecture
 
-Detector (YOLO11n-family, 9-channel temporal input, function-preserving initialisation) -> NMS -> single-target state estimator (Kalman state, gating, coasting, re-acquisition, existence) -> forecast with covariance -> streaming runtime (`experiments/deployment/scripts/aerotrack_stream.py`). Component status: `docs/AGENT_CONTEXT.md` §A.
+Detector (YOLO11n-family, 9-channel temporal input, function-preserving initialisation) -> NMS -> single-target state estimator (Kalman state, gating, coasting, re-acquisition, existence) -> forecast with covariance -> streaming runtime (`experiments/deployment/scripts/aerotrack_stream.py`).
 
 ## 5. Design rationale (each kept component answers a measured failure)
 
@@ -140,7 +140,7 @@ Per-dataset and per-scene-category AP are reported in every campaign; training-d
 
 ## 17. Future work
 
-- Pending campaigns listed in `docs/progress/RESEARCH_PROGRAM_PROGRESS.md` (v3 capacity, cross-domain, more seeds).
+- Proposed follow-ups included model capacity, cross-domain evaluation and additional seeds.
 
 ## 18. Reproducibility
 

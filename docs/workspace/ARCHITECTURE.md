@@ -33,8 +33,7 @@ and **one interface** (`app/`) on top, without moving checkpoints, data or exper
    Workspace tools: overview · registry table · datasets · single-model inference · recorded comparison · history · failures · health
 ```
 
-The Flight Deck (2026-10-13) is described in `docs/workspace/FLIGHT_DECK.md`; its design notes are in
-`docs/workspace/FLIGHT_DECK_IMPLEMENTATION_PLAN.md`.
+See [the Flight Deck guide](FLIGHT_DECK.md) for the interface and replay controls.
 
 ## The two directions and what is shared
 

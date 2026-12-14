@@ -104,7 +104,7 @@ def final(cand, resume=False):
     else:
         # --resume-after-crash: the SAME single pass crashed after (a) [and (b)]; finish only what was never computed, with the
         # parameters frozen before the pass. Allowed only if the ledger holds exactly this candidate's detection record and no
-        # systems record (F-05 in docs/FAILURES_AND_RECOVERY.md).
+        # systems record.
         det = [x for x in mine if "kind" not in x]
         sysrec = [x for x in mine if str(x.get("kind", "")).startswith("systems")]
         if len(det) != 1 or sysrec:

@@ -1,6 +1,6 @@
 # RESULTS (generated 2026-10-13 17:48 +0530 by `scripts/render_results.py` — do not edit)
 
-Every number below is read from the artifact named next to it. Status of running work: `docs/MASTER_STATE.md`.
+Every number below is read from the artifact named next to it.
 
 ## 1. Track A — Anti-UAV reproduction (Jiang et al. 2021, arXiv:2101.08466v3; Protocol II, IR, mSA)
 
@@ -13,7 +13,7 @@ PAPER = Table V; OURS — FAITHFUL = Phase A (seed 0, frozen protocol); OURS —
 | DFSC | val | 80.09 | 79.26 | 79.43 | 79.34 ± 0.09 | -0.75 |
 | DFSC | test | 66.04 | 70.29 | 70.14 | 70.21 ± 0.07 | +4.17 |
 
-TEST ledger lines: 12 (`experiments/anti_uav/reports/test_evaluation_ledger.jsonl`). Seed-0 checkpoints have been scored on TEST four times (registered variants; see `docs/PROJECT_KNOWLEDGE.md` §A.4).
+TEST ledger lines: 12 (`experiments/anti_uav/reports/test_evaluation_ledger.jsonl`). Seed-0 checkpoints have been scored on TEST four times (registered variants).
 
 **Exploratory / Phase B variants (not reproduction columns)**
 
@@ -47,7 +47,7 @@ TEST ledger lines: 12 (`experiments/anti_uav/reports/test_evaluation_ledger.json
 | cst_drone_micro_AP50 | 0.425 |
 | mAP50 | 0.633 |
 
-weights sha256 `d26641b2cedb…`, set `37e944793773…` (corpus v1, CST train truncated to 84/120 sequences — data defect, see AGENT_CONTEXT §B).
+weights sha256 `d26641b2cedb…`, set `37e944793773…` (corpus v1, CST train truncated to 84/120 sequences — data defect).
 
 ### 2.2 v2 campaign on corpus v2 VAL (complete CST; HPC, fp16; amendment A1)
 

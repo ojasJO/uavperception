@@ -22,7 +22,7 @@ studio (`studio.bat`, see `docs/workspace/OPERATING_GUIDE.md`).
 | LSTM forecaster | Review-2 design | `src/model/lstm_forecaster.py` | **RETIRED** (repair report) |
 | Learned Gaussian forecasters (mlp / gru / tfm, C1; domain-aware C1c) | **new design** (Track C) | `experiments/aerotrack_temporal/scripts/tc_learned.py` | **MIXED**: better on Anti-UAV, not on CST (`experiments/aerotrack_temporal/reports/TRACK_C_SUMMARY.md`) |
 | Classical forecasters (cp, cv, damped velocity, mean reversion, Kalman) | classical | TRAIN-tuned references (`tc_forecast.py`) | references; damped velocity best on CST |
-| HOTA / CLEAR-MOT metrics | Luiten et al. 2021 (TrackEval) | re-implemented, cross-checked | `experiments/aerotrack_temporal/reports/hota_crosscheck.json` |
+| HOTA / CLEAR-MOT metrics | Luiten et al. 2021 (TrackEval) | re-implemented, cross-checked | `experiments/aerotrack_temporal/scripts/check_hota_vs_trackeval.py` |
 | State accuracy mSA (Eq. 1) | Anti-UAV paper (arXiv:2101.08466) | evaluation metric (Track A's code) | equals the official CST toolkit per sequence (`tests/test_cst_protocol.py`) |
 | CST benchmark protocol + toolkit | CST Anti-UAV (arXiv:2507.23473) | **evaluation protocol only** (the paper proposes no tracker) | X1 / X2 / CF scored with the unmodified toolkit |
 | Deployment (ONNX / TensorRT) | ONNX Runtime / TensorRT | export + latency gate | measured on the RTX 5050 (`experiments/deployment/reports/`) |
@@ -71,4 +71,4 @@ P1 (VAL, exploratory):
 - Limitations: large targets (> 50 px) are weak, with only 6 large frames in CST train. Absent-frame false alarms and wrong-object boxes
   are a large share of the remaining loss; P1's score gate did not fix them (NO_GAIN). VAL shares videos with TRAIN.
 - Next justified step (TRAIN / VAL only, register first): a *learned* absence / presence signal. Templates:
-  `experiments/cst_anti_uav/preregistration/P1_presence_gate_VAL.json` for the registration and `docs/MASTER_STATE.md` for the plan.
+  `experiments/cst_anti_uav/preregistration/P1_presence_gate_VAL.json` for the registration.

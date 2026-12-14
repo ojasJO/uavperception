@@ -5,7 +5,7 @@
 experiment, training, evaluation, rescoring run or GPU job was executed to produce it.
 
 Supporting evidence, all in `experiments/anti_uav/reports/`:
-`POST_SHUTDOWN_BENCHMARK_STATUS.md` (forensic status), `benchmark_artifact_integrity.{md,json}` (per-sequence integrity
+`benchmark_artifact_integrity.{md,json}` (per-sequence integrity
 and independent rescore), `RECOVERED_BENCHMARK_RESULTS.{md,json}` (every verified number with provenance),
 `test_evaluation_ledger.jsonl` (append-only test ledger). Benchmark run directory:
 `experiments/anti_uav/runs/paper_benchmarks_20260922T193853/`.

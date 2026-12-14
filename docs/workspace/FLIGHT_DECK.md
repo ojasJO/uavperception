@@ -5,7 +5,7 @@ directions:
 - Direction A, the AeroTrack multi-source system.
 - Direction B, the Anti-UAV (2021) DFSC / GlobalTrack paper reproduction.
 
-Design notes: `FLIGHT_DECK_IMPLEMENTATION_PLAN.md`. Layout: `ARCHITECTURE.md`. Verified evidence: `FLIGHT_DECK_VERIFICATION.md`.
+See [the workspace architecture](ARCHITECTURE.md) for the application layout.
 
 ## Launch
 

@@ -151,3 +151,18 @@ docs/video/*.mp4
 
 # Junction to data/derived: the frozen dataset manifests still name b_pipeline/ paths
 /b_pipeline
+
+# Local workspace notes and scheduler output
+/.claude/
+/.codex/
+/docs/AGENT_CONTEXT.md
+/docs/SESSION_HANDOFF.md
+/docs/MASTER_STATE.md
+/docs/MASTER_PLAN.md
+/docs/REMOTE_STATE.md
+/docs/PROJECT_KNOWLEDGE.md
+/docs/progress/
+/docs/hpc_recovery_*/
+/experiments/hpc/jobs/
+/results/runs/_chains/
+/results/runs/_hpc_sync/

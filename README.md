@@ -209,7 +209,7 @@ src/
 app/                        the Flight Deck (Streamlit)
 experiments/                one folder per study: cst_anti_uav, anti_uav, aerotrack_v2/v3, temporal, deployment
 scripts/                    run_aerotrack.py, registry builders, report renderers, audit benchmarks, HPC jobs
-notebooks/                  Review 1 and 2 notebooks, the interactive training notebook
+notebooks/                  interactive training notebook
 tests/                      unit tests
 results/
   runs/                     training and evaluation run records

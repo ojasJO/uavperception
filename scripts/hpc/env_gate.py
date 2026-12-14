@@ -1,4 +1,4 @@
-"""M4 environment acceptance gate for an HPC node (docs/MASTER_PLAN.md). Writes one JSON report; exit 0 only if every check passes.
+"""M4 environment acceptance gate for an HPC node. Writes one JSON report; exit 0 only if every check passes.
 
     python scripts/hpc/env_gate.py --part core --out <report.json>      # GPU / model / numerics / checkpoint (no data needed)
     python scripts/hpc/env_gate.py --part data --out <report.json>      # corpus v2 through the path map (needs M3 data)

@@ -62,7 +62,7 @@ def track_a(L):
             L.append(f"| {method} | {split} | {f(pv)} | {f(a)} | {f(b)} | {f(m)} ± {f(hr)} | "
                      f"{'—' if m is None or pv is None else f'{m - pv:+.2f}'} |")
     L.append(f"\nTEST ledger lines: {led.get('n_test_ledger_lines')} (`{led.get('test_ledger')}`). Seed-0 checkpoints have been scored on "
-             "TEST four times (registered variants; see `docs/PROJECT_KNOWLEDGE.md` §A.4).\n")
+             "TEST four times (registered variants).\n")
     L.append("**Exploratory / Phase B variants (not reproduction columns)**\n")
     L.append("| id | split | mSA |")
     L.append("|---|---|---:|")
@@ -89,7 +89,7 @@ def track_b(L):
         for k in ("cst_drone_AP50", "anti_uav_drone_AP50", "det_fly_drone_AP50", "drone_AP50", "cst_drone_micro_AP50", "mAP50"):
             L.append(f"| {k} | {f(m.get(k), 3)} |")
         L.append(f"\nweights sha256 `{t[0]['weights_sha256'][:12]}…`, set `{t[0]['set_sha256'][:12]}…` (corpus v1, CST train truncated "
-                 "to 84/120 sequences — data defect, see AGENT_CONTEXT §B).\n")
+                 "to 84/120 sequences — data defect).\n")
     else:
         L.append("pending\n")
     L.append("### 2.2 v2 campaign on corpus v2 VAL (complete CST; HPC, fp16; amendment A1)\n")
@@ -186,7 +186,7 @@ def deployment(L):
 
 def main():
     L = [f"# RESULTS (generated {time.strftime('%Y-%m-%d %H:%M %z')} by `scripts/render_results.py` — do not edit)\n",
-         "Every number below is read from the artifact named next to it. Status of running work: `docs/MASTER_STATE.md`.\n"]
+         "Every number below is read from the artifact named next to it.\n"]
     track_a(L); track_b(L); final_test(L); deployment(L)
     OUT.write_text("\n".join(L) + "\n", encoding="utf-8")
     print(f"wrote {OUT.relative_to(REPO)} ({len(L)} lines)")

@@ -205,7 +205,7 @@ app/                the AeroTrack Flight Deck (Streamlit): 7 experiment categori
                        replay (read-only), controlled speed benchmark      (studio.bat :8501)
 experiments/<study>/   one directory per study: preregistration/ · scripts/ · reports/
 scripts/hpc/             PBS submission, data and environment gates, sync, result pull
-docs/                  MASTER_STATE · DECISIONS · EXPERIMENT_LEDGER · FAILURES_AND_RECOVERY
+docs/                  architecture, experiment ledger, results and reviewer guide
 ```
 
 Three rules hold the workspace together, and they are the reason the numbers can be trusted:

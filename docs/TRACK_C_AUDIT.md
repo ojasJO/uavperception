@@ -161,7 +161,7 @@ flowchart TD
     end
 
     subgraph Phase 4: Artifact Reconcile & Master Ledger
-        C3 --> D1["pull_results.py & update ledgers<br>(docs/EXPERIMENT_LEDGER.csv, MASTER_STATE.md)"]
+        C3 --> D1["pull_results.py & update ledgers<br>(docs/EXPERIMENT_LEDGER.csv)"]
     end
 ```
 

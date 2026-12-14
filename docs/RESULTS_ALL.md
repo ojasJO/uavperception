@@ -351,6 +351,4 @@ audit that forced it is `docs/audit/AUDIT_REPORT.md` and the item-by-item repair
 | deployment gates | `experiments/deployment/reports/` |
 | every checkpoint identity (SHA-256) | `results/registry/models.json`, `results/registry/checkpoints.csv` |
 | experiment ledger | `docs/EXPERIMENT_LEDGER.csv`, `docs/EXPERIMENT_LEDGER.jsonl` |
-| decisions and their reasons | `docs/DECISIONS.md` |
-| failures and recoveries | `docs/FAILURES_AND_RECOVERY.md` |
 | HPC job records (46 jobs: command, environment, events, stdout) | `~/DRONE-Track/logs/pbs_jobs/` on the HPC |

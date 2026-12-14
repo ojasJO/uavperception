@@ -32,8 +32,7 @@ From the OMEN: `ssh amritahpc 'cd ~/aerotrack_server/source && scripts/hpc/submi
 
 ## 4. Resume after a failure
 - Training (`train_v2.py` / `train_v3.py`): resubmit the same command with `--resume` (continues from `results/runs/<name>/weights/last.pt`,
-  written every epoch; attempts are appended to `run_meta.json`). Check `last.pt` loads first. Record the incident in
-  `docs/FAILURES_AND_RECOVERY.md`.
+  written every epoch; attempts are appended to `run_meta.json`). Check `last.pt` loads first.
 - Evaluations: re-run; outputs are written atomically and complete results are never overwritten (scripts refuse).
 - A run_id with `DONE` is immutable; use a new run_id for anything new.
 
@@ -41,6 +40,6 @@ From the OMEN: `ssh amritahpc 'cd ~/aerotrack_server/source && scripts/hpc/submi
 `venv/Scripts/python.exe scripts/hpc/pull_results.py` copies the HPC's result files (reports, ledgers, run metadata, job records — never weights unless
 asked) into the OMEN under `experiments/hpc/` and `results/runs/hpc/`, then `python scripts/build_master_ledger.py`, commit.
 
-## 6. Data (re)build order (done once; documented in docs/REMOTE_STATE.md)
+## 6. Data (re)build order
 archives (`scripts/hpc/push_files.sh`) → unzip Anti-UAV / Det-Fly → `scripts/hpc/decode_antiuav.py` → `scripts/hpc/verify_antiuav_frames.py`
 → `scripts/hpc/extract_cst.py` → corpus core bundle → `scripts/hpc/env_gate.py --part data` → `DATA_VERSION`.

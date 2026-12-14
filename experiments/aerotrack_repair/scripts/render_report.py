@@ -437,7 +437,7 @@ def plan_status(gs, vs):
         ("4", "temporal stack contributes nothing (inference ablation)", item4),
         ("5", "LSTM vs trivial baselines", "done — retired by rule (`results/runs/lstm_forecaster_repair/report.md`)"),
         ("6", "ByteTrack: wire it or drop the claims", "done — retired by rule; all ByteTrack captions removed from README/demo"),
-        ("7", "hand-typed trajectory plot", "replaced by `docs/assets/repair_forecast_examples_val.png` (+ JSON); rev2.ipynb kept as the historical submission"),
+        ("7", "hand-typed trajectory plot", "replaced by `docs/assets/repair_forecast_examples_val.png` (+ JSON)"),
         ("8", "test-set demo cherry-picking", "replaced by `docs/assets/repair_demo_val_*.gif` (VAL, label rule, no tracker claims)"),
         ("9", "bird→drone false-alarm metric", "done — corrected metric in the detector table"),
         ("10", "latency", "done — measured fp32/bf16 with p95 + structural look-ahead"),

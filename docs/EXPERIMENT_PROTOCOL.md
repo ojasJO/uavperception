@@ -7,7 +7,7 @@ remain in `docs/ANTI_UAV_EXPERIMENT_PROTOCOL.md`; this document adds the program
 
 | rule | enforced by |
 |---|---|
-| Three concepts kept apart: SOURCE (`datasets/` archives, `data/` extractions), DERIVED (`data/derived/data_unified*/`), EXPERIMENT (fold files, frozen manifests) | directory layout; `docs/AGENT_CONTEXT.md` §D.4 |
+| Three concepts kept apart: SOURCE (`datasets/` archives, `data/` extractions), DERIVED (`data/derived/data_unified*/`), EXPERIMENT (fold files, frozen manifests) | directory layout |
 | A derived corpus is never rewritten; a new version gets a new directory and is selected per process with `AEROTRACK_CORPUS` | `src/pipeline/corpus.py`; `build_corpus_v2.py` refuses to overwrite |
 | Sequence-level splits; train ∩ val ∩ test = ∅ asserted before every run (roadmap T4) | `3_prepare_training.py`, `stacked_dataset.assert_no_leakage`, preflight |
 | CST val = the official split when the corpus has it, else v1's fixed-seed holdout | `3_prepare_training.build_splits` |
@@ -72,7 +72,7 @@ forecasting) in that pass. Existing test results are historical evidence and are
 
 | rule | enforced by |
 |---|---|
-| No training on the OMEN; every training run and multi-hour research evaluation runs as a PBS job on the HPC | `docs/DECISIONS.md` D-2026-10-06-01; `scripts/hpc/submit.sh` |
+| No training on the OMEN; every training run and multi-hour research evaluation runs as a PBS job on the HPC | `scripts/hpc/submit.sh` |
 | One GPU per job; a job refuses to start (GPU_BUSY, exit 75) if any other process is on the node's V100 | `scripts/hpc/gpu_guard.sh` |
 | Identical data on both machines: archives sha256-equal, extractions CRC-verified, Anti-UAV frames byte-identical, corpus files sha256-equal; manifests are never rewritten (load-time `AEROTRACK_PATH_MAP`) | `scripts/hpc/{push_files.sh,extract_cst.py,verify_antiuav_frames.py,env_gate.py --part data}` |
 | AeroTrack autocast = fp16 on the V100 (bf16 on sm ≥ 8.0); Track A fp32; recorded per run | `src/model/precision.py`; job `env.json`; `run_meta.json` |

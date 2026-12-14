@@ -369,11 +369,8 @@ components: **`docs/RESULTS_ALL.md`**.
 | `docs/REVIEWER_GUIDE.md` | this page |
 | `docs/RESULTS_ALL.md` | every existing result, one document |
 | `docs/ARCHITECTURE.md` | the architecture, in text and diagrams |
-| `README.md` | the generated record of the September repair series |
-| `docs/MASTER_STATE.md` | the current state of the research, on one screen |
+| `README.md` | project results, setup and interface gallery |
 | `docs/RESULTS.md` | auto-generated results |
-| `docs/DECISIONS.md` | every decision and its reason |
-| `docs/FAILURES_AND_RECOVERY.md` | what broke and how it was recovered |
 | `docs/EXPERIMENT_LEDGER.csv` | every run ever launched |
 | `docs/workspace/ARCHITECTURE.md` | the workspace layout and its rules |
 | `docs/workspace/OPERATING_GUIDE.md` | operating the workspace |

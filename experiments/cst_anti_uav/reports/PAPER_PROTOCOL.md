@@ -35,7 +35,7 @@ Results are read per sequence from `<seq>.txt` (comma / space separated rows) or
     mSA     = mean of SA(seq) over the 60 test sequences (unweighted)
 
 - IoU uses the `x0 + w` convention (no +1) and is 0 when the overlap is non-positive.
-- Visible frames whose GT is not a 4-vector or sums to 0 are **skipped** (none exist in CST — verified, `INITIAL_AUDIT.md`).
+- Visible frames whose GT is not a 4-vector or sums to 0 are **skipped** (none exist in CST).
 - A visible frame with no predicted box scores 0. An absent frame scores 1 **only** if the prediction is empty; any box scores 0.
 - There is **no** extra penalty term (unlike the 2023 Anti-UAV challenge SA, which subtracts 0.2 × missed-absence rate).
 - Text-file results always have 4 numbers per row, so trackers that never report absence score 0 on every absent frame.

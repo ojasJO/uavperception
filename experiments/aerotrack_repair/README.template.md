@@ -5,7 +5,7 @@
 > initialisation confound (with a function-preserving start, a t−4, t, t+4 window is supported: +0.045 CST drone AP50); the current
 > research program (corpus v2 with the complete CST release, causal temporal windows, deployment on the RTX 5050, the tracking /
 > prediction system "Track C", and an architecture erratum: the "YOLO11n" built here loads only 64 % of the COCO weights,
-> `experiments/aerotrack_v2/ERRATUM_architecture.md`) is documented in `docs/AEROTRACK_RESEARCH_REPORT.md` and `docs/AGENT_CONTEXT.md`.
+> `experiments/aerotrack_v2/ERRATUM_architecture.md`) is documented in `docs/AEROTRACK_RESEARCH_REPORT.md`.
 > Numbers below remain correct for the runs they describe.
 
 ## Start here: the unified research workspace (2026-10-13)
@@ -23,7 +23,6 @@ This repository holds **two research directions** that share one workspace but n
 | browse models, datasets and results; workspace tools | same app → *Workspace tools* (`docs/workspace/OPERATING_GUIDE.md`) |
 | find any checkpoint (one registry, SHA-256 identities) | `results/registry/models.json`, `results/registry/checkpoints.csv` (`scripts/build_workspace_registry.py`) |
 | understand the layout and the rules (TEST lock, comparability, no moves) | `docs/workspace/ARCHITECTURE.md` |
-| current research state | `docs/MASTER_STATE.md`, `docs/SESSION_HANDOFF.md` |
 
 Every TEST split here has been exposed by registered passes: the workspace evaluates TRAIN / VAL only and shows recorded TEST results
 read-only. The rest of this page is the generated record of the September repair series.
