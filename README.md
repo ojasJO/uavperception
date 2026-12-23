@@ -7,7 +7,7 @@
 **AeroTrack-Net** · a causal temporal-window detector + a state estimator that knows when the target is gone
 
 [![CST Anti-UAV mSA](https://img.shields.io/badge/CST%20Anti--UAV%20mSA-60.31-e5484d?style=for-the-badge)](#results)
-[![vs best published](https://img.shields.io/badge/best%20published-35.92-3a3f4b?style=for-the-badge)](#results)
+[![best in benchmark paper](https://img.shields.io/badge/best%20in%20benchmark%20paper-35.92-3a3f4b?style=for-the-badge)](#results)
 [![speed](https://img.shields.io/badge/RTX%205050-170%20FPS-2f9e44?style=for-the-badge)](#deployment)
 [![params](https://img.shields.io/badge/params-2.6M-1c7ed6?style=for-the-badge)](#how-it-works)
 
@@ -39,11 +39,12 @@ Scored with the benchmark authors' **official toolkit**, unmodified, on the offi
 |---|---:|---:|---:|---:|
 | PrDiMP | 29.76 | 29.28 | 42.55 | 28.21 |
 | SiamDT | 35.84 | 35.28 | 57.96 | 14.98 |
-| GlobalTrack — *best published* | 35.92 | 35.38 | 58.72 | 15.83 |
+| GlobalTrack (*best in the benchmark paper*) | 35.92 | 35.38 | 58.72 | 15.83 |
 | AeroTrack, single frame *(control)* | 48.81 | 45.58 – 48.49 | 58.60 – 62.33 | 31.03 – 31.38 |
 | **AeroTrack, temporal window** | **60.31** | 58.53 – 59.03 | 77.42 – 77.79 | 39.88 – 42.45 |
 
-All methods trained on CST train only. Ranges are over three seeds.
+All methods were trained on CST train, starting from pretrained weights (ours: COCO YOLO11n). Our tracker settings were
+tuned on CST val; the published trackers use their default settings. Ranges are over three seeds.
 
 <details>
 <summary><b>The statistics behind those rows</b></summary>
@@ -60,9 +61,11 @@ All methods trained on CST train only. Ranges are over three seeds.
 - Three seeds: **60.08 / 60.26 / 60.60** (sd 0.26). No averaged checkpoint — each seed is a real file you can run.
 - All 21 published trackers were re-scored from the authors' released predictions and match their
   paper to rounding, so the 35.92 baseline is checked, not quoted.
-- Roughly half the margin is a better box on visible frames; the rest is correctly saying
-  *"not there"* on absent ones.
-- TEST was opened by two pre-registered passes and is now locked.
+- Of the 24.4-point lead, about 13.6 points come from better boxes on visible frames. The other 10.8 come from correctly
+  reporting *"not there"*; none of the released trackers ever reports an absent target.
+- The reported models were scored on TEST in two passes, each registered beforehand (seed 0, then the other seeds and the
+  single-frame controls). Other AeroTrack models, including earlier versions, were also scored on CST TEST videos during
+  the project. Window and tracker settings were chosen on validation data.
 
 Full write-up: [`experiments/cst_anti_uav/reports/FINAL_REPORT.md`](experiments/cst_anti_uav/reports/FINAL_REPORT.md) ·
 every number in one place: [`docs/RESULTS_ALL.md`](docs/RESULTS_ALL.md)
@@ -152,6 +155,8 @@ The data itself isn't in the repo.
 The full pipeline — window assembly, detector, estimator — runs at **170 FPS end to end** on a laptop
 RTX 5050 with TensorRT fp16. Engines, parity checks and latency tables are in [`src/deployment/`](src/deployment/)
 and [`experiments/deployment/reports/`](experiments/deployment/reports/).
+Speed was measured on the same architecture with an earlier set of weights (`v2_causal_g4_s0_e20`), not on the exact
+checkpoints in the results table.
 
 ## Also here: reproducing *Anti-UAV* (2021)
 
